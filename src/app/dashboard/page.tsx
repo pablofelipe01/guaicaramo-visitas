@@ -5,6 +5,7 @@ import { getRegistros, getPlacas, getPersonas, getItems, getFinDeSemana, getAdmi
 import RegistrarVisitantePanel from './RegistrarVisitantePanel';
 import DashboardContent from './DashboardContent';
 import { SESSION_COOKIE } from '@/lib/session';
+import RefreshButton from '@/components/RefreshButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -124,6 +125,7 @@ export default async function DashboardPage({
         </div>
         <div className="db-topbar-right">
           <span className="db-topbar-user">{usuario}</span>
+          {canViewDashboard && <RefreshButton />}
           <form action="/api/logout" method="POST">
             <button type="submit" className="btn btn-ghost btn-sm">
               Cerrar sesión

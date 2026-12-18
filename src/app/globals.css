@@ -1578,6 +1578,13 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   color: var(--g-ink-2);
 }
+.db-refresh-btn { gap: 6px; }
+.db-refresh-btn:disabled { cursor: progress; opacity: .7; }
+.db-refresh-btn.is-loading svg { animation: spin .8s linear infinite; }
+@media (max-width: 480px) {
+  .db-refresh-btn { padding: 6px 9px; }
+  .db-refresh-label { display: none; }
+}
 
 /* Main content area */
 .db-main {
